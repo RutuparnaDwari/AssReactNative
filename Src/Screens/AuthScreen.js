@@ -31,7 +31,7 @@ export default function AuthScreen({ onLogin }) {
 
         const raw = await AsyncStorage.getItem(USERS_KEY);
         const users = raw ? JSON.parse(raw) : {};
-        if (!users[e] || users[e].password !== password) return Alert.alert("Invalid credentials");
+        if (!users[e] || users[e].password !== password) return Alert.alert("Please Signup First");
 
         await AsyncStorage.setItem(LOGGED_IN_KEY, e);
         onLogin(e);
